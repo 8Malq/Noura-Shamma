@@ -1,0 +1,310 @@
+// 30-Reaction Database for AI Compound Predictor
+const reactionDatabase = {
+
+    // === ORGANIC REACTIONS ===
+    'ethanol + hcl': {
+        equation: 'CH₃CH₂OH + HCl → CH₃CH₂Cl + H₂O',
+        products: [
+            { name: 'Ethyl Chloride', formula: 'CH₃CH₂Cl', confidence: 95 },
+            { name: 'Water', formula: 'H₂O', confidence: 98 }
+        ],
+        mechanism: [
+            'Protonation of alcohol oxygen by HCl',
+            'Formation of oxonium ion intermediate',
+            'Attack by chloride ion',
+            'Formation of alkyl halide and water'
+        ]
+    },
+
+    'ethanol + oxygen': {
+        equation: 'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O',
+        products: [
+            { name: 'Carbon Dioxide', formula: 'CO₂', confidence: 99 },
+            { name: 'Water', formula: 'H₂O', confidence: 99 }
+        ],
+        mechanism: [
+            'Combustion of ethanol',
+            'Breaking C–H and O–H bonds',
+            'Formation of CO₂ and H₂O'
+        ]
+    },
+
+    'ethanol + acetic acid': {
+        equation: 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O',
+        products: [
+            { name: 'Ethyl Acetate', formula: 'CH₃COOC₂H₅', confidence: 96 },
+            { name: 'Water', formula: 'H₂O', confidence: 95 }
+        ],
+        mechanism: [
+            'Esterification under acid catalysis',
+            'Nucleophilic attack by ethanol on acetic acid',
+            'Formation of ethyl acetate'
+        ]
+    },
+
+    'ethene + hydrogen': {
+        equation: 'C₂H₄ + H₂ → C₂H₆',
+        products: [{ name: 'Ethane', formula: 'C₂H₆', confidence: 93 }],
+        mechanism: [
+            'Hydrogen adsorption on catalyst surface',
+            'Addition across C=C bond',
+            'Formation of ethane'
+        ]
+    },
+
+    'ethene + bromine': {
+        equation: 'C₂H₄ + Br₂ → C₂H₄Br₂',
+        products: [{ name: '1,2-Dibromoethane', formula: 'C₂H₄Br₂', confidence: 95 }],
+        mechanism: [
+            'Electrophilic addition of Br₂',
+            'Formation of bromonium ion',
+            'Attack by bromide ion'
+        ]
+    },
+
+    'methane + chlorine': {
+        equation: 'CH₄ + Cl₂ → CH₃Cl + HCl',
+        products: [
+            { name: 'Chloromethane', formula: 'CH₃Cl', confidence: 90 },
+            { name: 'Hydrogen Chloride', formula: 'HCl', confidence: 88 }
+        ],
+        mechanism: [
+            'Free radical substitution',
+            'UV light breaks Cl–Cl bond',
+            'Radical attack on CH₄'
+        ]
+    },
+
+    'benzene + bromine': {
+        equation: 'C₆H₆ + Br₂ → C₆H₅Br + HBr',
+        products: [
+            { name: 'Bromobenzene', formula: 'C₆H₅Br', confidence: 94 },
+            { name: 'Hydrogen Bromide', formula: 'HBr', confidence: 90 }
+        ],
+        mechanism: [
+            'Electrophilic substitution on aromatic ring',
+            'Formation of sigma complex',
+            'Reformation of aromatic system'
+        ]
+    },
+
+    'glucose + oxygen': {
+        equation: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O',
+        products: [
+            { name: 'Carbon Dioxide', formula: 'CO₂', confidence: 99 },
+            { name: 'Water', formula: 'H₂O', confidence: 99 }
+        ],
+        mechanism: [
+            'Cellular respiration / combustion process',
+            'Breaking C–H and O–H bonds',
+            'Complete oxidation'
+        ]
+    },
+
+    'ethene + water': {
+        equation: 'C₂H₄ + H₂O → C₂H₅OH',
+        products: [{ name: 'Ethanol', formula: 'C₂H₅OH', confidence: 92 }],
+        mechanism: [
+            'Acid-catalyzed hydration',
+            'Formation of carbocation intermediate',
+            'Addition of water molecule'
+        ]
+    },
+
+    'propene + hydrogen bromide': {
+        equation: 'C₃H₆ + HBr → C₃H₇Br',
+        products: [{ name: '1-Bromopropane', formula: 'C₃H₇Br', confidence: 93 }],
+        mechanism: [
+            'Electrophilic addition across C=C bond',
+            'Markovnikov addition rule applies'
+        ]
+    },
+
+
+    // === INORGANIC REACTIONS ===
+    'sodium + water': {
+        equation: '2Na + 2H₂O → 2NaOH + H₂',
+        products: [
+            { name: 'Sodium Hydroxide', formula: 'NaOH', confidence: 97 },
+            { name: 'Hydrogen Gas', formula: 'H₂', confidence: 97 }
+        ],
+        mechanism: [
+            'Electron transfer from Na to H₂O',
+            'Hydrogen gas release'
+        ]
+    },
+
+    'zinc + hydrochloric acid': {
+        equation: 'Zn + 2HCl → ZnCl₂ + H₂',
+        products: [
+            { name: 'Zinc Chloride', formula: 'ZnCl₂', confidence: 98 },
+            { name: 'Hydrogen Gas', formula: 'H₂', confidence: 97 }
+        ],
+        mechanism: [
+            'Single displacement reaction',
+            'Hydrogen gas formation'
+        ]
+    },
+
+    'iron + oxygen': {
+        equation: '4Fe + 3O₂ → 2Fe₂O₃',
+        products: [{ name: 'Iron(III) Oxide', formula: 'Fe₂O₃', confidence: 96 }],
+        mechanism: [
+            'Oxidation of iron metal to Fe³⁺',
+            'Rust layer formation'
+        ]
+    },
+
+    'magnesium + oxygen': {
+        equation: '2Mg + O₂ → 2MgO',
+        products: [{ name: 'Magnesium Oxide', formula: 'MgO', confidence: 99 }],
+        mechanism: ['Bright white combustion', 'Formation of ionic MgO']
+    },
+
+    'aluminum + oxygen': {
+        equation: '4Al + 3O₂ → 2Al₂O₃',
+        products: [{ name: 'Aluminum Oxide', formula: 'Al₂O₃', confidence: 98 }],
+        mechanism: ['Oxidation of aluminum', 'Protective oxide layer forms']
+    },
+
+    'calcium carbonate + hydrochloric acid': {
+        equation: 'CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O',
+        products: [
+            { name: 'Calcium Chloride', formula: 'CaCl₂', confidence: 95 },
+            { name: 'Carbon Dioxide', formula: 'CO₂', confidence: 97 },
+            { name: 'Water', formula: 'H₂O', confidence: 97 }
+        ],
+        mechanism: [
+            'Carbonate reacts with acid',
+            'CO₂ effervescence'
+        ]
+    },
+
+    'hydrogen + chlorine': {
+        equation: 'H₂ + Cl₂ → 2HCl',
+        products: [{ name: 'Hydrogen Chloride', formula: 'HCl', confidence: 98 }],
+        mechanism: ['UV light initiated radical reaction']
+    },
+
+    'silver nitrate + sodium chloride': {
+        equation: 'AgNO₃ + NaCl → AgCl↓ + NaNO₃',
+        products: [
+            { name: 'Silver Chloride', formula: 'AgCl', confidence: 98 },
+            { name: 'Sodium Nitrate', formula: 'NaNO₃', confidence: 96 }
+        ],
+        mechanism: [
+            'Double displacement reaction',
+            'Formation of AgCl precipitate'
+        ]
+    },
+
+    'barium chloride + sulfuric acid': {
+        equation: 'BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl',
+        products: [
+            { name: 'Barium Sulfate', formula: 'BaSO₄', confidence: 96 },
+            { name: 'Hydrochloric Acid', formula: 'HCl', confidence: 94 }
+        ],
+        mechanism: [
+            'Precipitation of insoluble BaSO₄'
+        ]
+    },
+
+    'ammonia + hydrogen chloride': {
+        equation: 'NH₃ + HCl → NH₄Cl',
+        products: [{ name: 'Ammonium Chloride', formula: 'NH₄Cl', confidence: 99 }],
+        mechanism: ['Gas-phase combination forming white smoke']
+    },
+
+
+    // === ACID-BASE & REDOX REACTIONS ===
+    'hydrochloric acid + sodium hydroxide': {
+        equation: 'HCl + NaOH → NaCl + H₂O',
+        products: [
+            { name: 'Sodium Chloride', formula: 'NaCl', confidence: 99 },
+            { name: 'Water', formula: 'H₂O', confidence: 99 }
+        ],
+        mechanism: [
+            'Neutralization of acid and base',
+            'Formation of salt and water'
+        ]
+    },
+
+    'sulfuric acid + sodium hydroxide': {
+        equation: 'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O',
+        products: [
+            { name: 'Sodium Sulfate', formula: 'Na₂SO₄', confidence: 98 },
+            { name: 'Water', formula: 'H₂O', confidence: 99 }
+        ],
+        mechanism: ['Acid-base neutralization']
+    },
+
+    'nitric acid + sodium carbonate': {
+        equation: '2HNO₃ + Na₂CO₃ → 2NaNO₃ + CO₂ + H₂O',
+        products: [
+            { name: 'Sodium Nitrate', formula: 'NaNO₃', confidence: 97 },
+            { name: 'Carbon Dioxide', formula: 'CO₂', confidence: 96 },
+            { name: 'Water', formula: 'H₂O', confidence: 96 }
+        ],
+        mechanism: ['Acid-carbonate reaction releasing CO₂']
+    },
+
+    'copper + silver nitrate': {
+        equation: 'Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag',
+        products: [
+            { name: 'Copper(II) Nitrate', formula: 'Cu(NO₃)₂', confidence: 95 },
+            { name: 'Silver Metal', formula: 'Ag', confidence: 96 }
+        ],
+        mechanism: [
+            'Redox reaction',
+            'Cu oxidized, Ag⁺ reduced to Ag metal'
+        ]
+    },
+
+    'hydrogen peroxide + manganese dioxide': {
+        equation: '2H₂O₂ → 2H₂O + O₂',
+        products: [
+            { name: 'Water', formula: 'H₂O', confidence: 98 },
+            { name: 'Oxygen Gas', formula: 'O₂', confidence: 98 }
+        ],
+        mechanism: [
+            'Decomposition catalyzed by MnO₂'
+        ]
+    },
+
+    'carbon + oxygen': {
+        equation: 'C + O₂ → CO₂',
+        products: [{ name: 'Carbon Dioxide', formula: 'CO₂', confidence: 99 }],
+        mechanism: ['Combustion of carbon']
+    },
+
+    'carbon monoxide + oxygen': {
+        equation: '2CO + O₂ → 2CO₂',
+        products: [{ name: 'Carbon Dioxide', formula: 'CO₂', confidence: 99 }],
+        mechanism: ['Oxidation of CO to CO₂']
+    },
+
+    'ammonium dichromate decomposition': {
+        equation: '(NH₄)₂Cr₂O₇ → Cr₂O₃ + N₂ + 4H₂O',
+        products: [
+            { name: 'Chromium(III) Oxide', formula: 'Cr₂O₃', confidence: 95 },
+            { name: 'Nitrogen Gas', formula: 'N₂', confidence: 94 },
+            { name: 'Water', formula: 'H₂O', confidence: 94 }
+        ],
+        mechanism: ['Thermal decomposition']
+    },
+
+    'potassium chlorate decomposition': {
+        equation: '2KClO₃ → 2KCl + 3O₂',
+        products: [
+            { name: 'Potassium Chloride', formula: 'KCl', confidence: 97 },
+            { name: 'Oxygen Gas', formula: 'O₂', confidence: 98 }
+        ],
+        mechanism: ['Thermal decomposition with O₂ release']
+    },
+
+    'hydrogen + oxygen': {
+        equation: '2H₂ + O₂ → 2H₂O',
+        products: [{ name: 'Water', formula: 'H₂O', confidence: 99 }],
+        mechanism: ['Combustion of hydrogen gas']
+    }
+};
